@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Sari-Sari POS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>Sari-Sari</h2>
+            <p>Store Management</p>
+        </div>
+
+        <nav class="navigation">
+            <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+            <button class="nav-btn" data-page="sales">Point of Sale</button>
+            <button class="nav-btn" data-page="products">Products</button>
+            <button class="nav-btn" data-page="inventory">Inventory</button>
+            <button class="nav-btn" data-page="transactions">Transactions</button>
+            <button class="nav-btn" data-page="expenses">Expenses</button>
+            <button class="nav-btn" data-page="utang">Utang</button>
+            <button class="nav-btn" data-page="reports">Reports</button>
+            <button class="nav-btn" data-page="settings">Settings</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1 id="page-title">Dashboard</h1>
+            <span id="current-date"></span>
+        </header>
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome">
+                <h2>Store Overview</h2>
+                <p>Monitor your store's daily performance.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Today's Sales</p>
+                    <h2 id="daily-sales">₱0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Today's Gross Profit</p>
+                    <h2 id="daily-profit">₱0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Products</p>
+                    <h2 id="total-products">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Low Stock Items</p>
+                    <h2 id="low-stock">0</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h2>Recent Transactions</h2>
+                <p>No transactions recorded yet.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Inventory Alerts</h2>
+                <p>No inventory alerts.</p>
+            </div>
+
+        </section>
+
+        <section id="sales" class="page">
+            <h2>Point of Sale</h2>
+        </section>
+
+        <section id="products" class="page">
+            <h2>Product Management</h2>
+        </section>
+
+        <section id="inventory" class="page">
+            <h2>Inventory Management</h2>
+        </section>
+
+        <section id="transactions" class="page">
+            <h2>Transaction History</h2>
+        </section>
+
+        <section id="expenses" class="page">
+            <h2>Store Expenses</h2>
+        </section>
+
+        <section id="utang" class="page">
+            <h2>Customer Credit</h2>
+        </section>
+
+        <section id="reports" class="page">
+            <h2>Sales Reports</h2>
+        </section>
+
+        <section id="settings" class="page">
+            <h2>Settings</h2>
+        </section>
+
+    </main>
+
+</body>
+</html>
