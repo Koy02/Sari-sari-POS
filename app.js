@@ -235,11 +235,7 @@ productForm.addEventListener("submit", async (event) => {
                 document.getElementById("product-price").value
             ),
 
-            stock: existingProduct
-                ? existingProduct.stock
-                : Number(
-                    document.getElementById("product-stock").value
-                ),
+            stock: Number(document.getElementById("product-stock").value),
 
             lowStock: Number(
                 document.getElementById("product-low-stock").value
@@ -486,17 +482,30 @@ let appInitialized = false;
 
 // Show login screen
 
+
 function showLogin() {
+
+    stopRealtime();
 
     document.body.classList.remove("authenticated");
 
     loginScreen.classList.remove("hidden");
 
+    if (productModal.open) {
+        productModal.close();
+    }
+
+    allProducts = [];
+
+    renderProducts([]);
+
     document.getElementById("login-password").value = "";
 }
 
 
+
 // Show application
+
 
 
 async function showApp() {
@@ -521,7 +530,10 @@ async function showApp() {
     loginScreen.classList.add("hidden");
 
     loginError.textContent = "";
+
+    startRealtime();
 }
+
 
 
 
@@ -629,7 +641,141 @@ async function checkSession() {
 
 // START APPLICATION
 
+
+// =========================
+// REALTIME SYNCHRONIZATION
+// =========================
+
+let inventoryChannel = null;
+let refreshTimer = null;
+
+async function refreshInventory() {
+
+    if (!document.body.classList.contains(
+        "authenticated"
+    )) return;
+
+    try {
+
+        await loadProducts();
+        await updateDashboard();
+
+        console.log("Inventory synchronized.");
+
+    } catch (error) {
+
+        console.error(
+            "Synchronization failed:",
+            error
+        );
+    }
+}
+
+
+function startRealtime() {
+
+    if (inventoryChannel) return;
+
+    inventoryChannel = supabaseClient
+        .channel("inventory-changes")
+        .on(
+            "postgres_changes",
+            {
+                event: "*",
+                schema: "public",
+                table: "products"
+            },
+            () => {
+
+                clearTimeout(refreshTimer);
+
+                refreshTimer = setTimeout(
+                    refreshInventory,
+                    300
+                );
+            }
+        )
+        .subscribe((status) => {
+
+            console.log("Realtime status:", status);
+
+            if (status === "SUBSCRIBED") {
+                refreshInventory();
+            }
+        });
+}
+
+
+async function stopRealtime() {
+
+    clearTimeout(refreshTimer);
+
+    if (inventoryChannel) {
+
+        const channel = inventoryChannel;
+
+        inventoryChannel = null;
+
+        await supabaseClient.removeChannel(channel);
+    }
+}
+
+
+// Refresh when returning to the app
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        if (!document.hidden) {
+            refreshInventory();
+        }
+    }
+);
+
+
+// Refresh when internet reconnects
+
+window.addEventListener(
+    "online",
+    refreshInventory
+);
+
+
+// START APPLICATION
+
 checkSession();
+
+
+// =========================
+// REGISTER SERVICE WORKER
+// =========================
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", async () => {
+
+        try {
+
+            await navigator.serviceWorker.register(
+                "./sw.js"
+            );
+
+            console.log(
+                "Service worker registered."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Service worker registration failed:",
+                error
+            );
+        }
+    });
+}
+
+
 
 
 

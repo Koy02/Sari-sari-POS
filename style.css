@@ -608,3 +608,6 @@ body:not(.authenticated) .sidebar,
 body:not(.authenticated) .main-content {
     display: none;
 }
+.logout-btn {
+    display: none;
+}
